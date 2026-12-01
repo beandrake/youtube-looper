@@ -56,7 +56,9 @@ class YouTubeUi {
 			},
 			events: {
 				'onReady': (event) => this._onPlayerReady(event),
-				'onStateChange': (event) => this._onPlayerStateChange(event)
+				'onStateChange': (event) => this._onPlayerStateChange(event),
+				'onError': (event) => this._onPlayerError(event),
+				//'onApiChange': (event) => console.log(event)
 			}
 		};
 
@@ -96,6 +98,44 @@ class YouTubeUi {
 			// So let's make it loop by telling it to play.
 			this.player.playVideo();
 		}
+	}
+
+
+	// Called when the YT.Player reports an error event.
+	_onPlayerError(event) {
+		// https://developers.google.com/youtube/iframe_api_reference#Events
+		var errorNumber = event.data;
+
+		var m = null;
+		if (errorNumber == 2) {
+			// The official examples of what might trigger this error number
+			// included "invalid characters in video ID", but in my tests that
+			// triggered error 150. But something else might cause this, too?
+			m = "YouTube's IFrame API received an invalid parameter."
+		} else if (errorNumber == 5) {
+			m = "YouTube's IFrame API experienced an HTML5 player error."
+		} else if (errorNumber == 100) {
+			// Supposedly this triggers for private videos and non-existant
+			// videos, but my tests of those videos resulted in error 150.
+			// Regardless, in those cases the embedded player displays
+			// sufficient error info, so no need to do anything else.
+			return;
+		} else if ( [101, 150].includes(errorNumber) ) {
+			// Based on testing, this will be triggered in 3 situations:
+			// - private video
+			// - video doesn't exist
+			// - video doesn't allow 
+			// In all cases, the embedded player displays sufficient error
+			// information, so no need to do anything.
+			return;
+		} else if (errorNumber == 153) {
+			m = "YouTube reported an error because the HTTP Referer is being suppressed. See: https://developers.google.com/youtube/terms/required-minimum-functionality#embedded-player-api-client-identity";
+		} else {
+			m = `YouTube's IFrame API reports: error number ${errorNumber}.`;
+			console.log(event);
+		}
+
+		EventSystem.publishError(m);
 	}
 
 	
