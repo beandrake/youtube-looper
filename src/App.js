@@ -4,6 +4,7 @@ import YouTubeUi from './video-player/YouTubeUi.js';
 import AddVideoUi from './playlist/AddVideoUi.js';
 import DeleteVideoUi from './playlist/DeleteVideoUi.js';
 import ReorderVideoUi from './playlist/ReorderVideoUi.js';
+import RenameVideoUi from './playlist/RenameVideoUi.js';
 import PlaylistData from './playlist/PlaylistData.js';
 import PlaylistUi from './playlist/PlaylistUi.js';
 import SaveUi from './playlist/SaveUi.js';
@@ -27,6 +28,8 @@ class App {
 		const MOVE_EARLIER_BUTTON_ID = 'move-earlier-button';
 		const MOVE_LATER_BUTTON_ID = 'move-later-button';
 		const DELETE_BUTTON_ID = 'delete-button';
+		const RENAME_BUTTON_ID = 'rename-button';
+		const RENAME_POPUP_DIV_ID = 'rename-pop-up-container';
 		const CLEAR_BUTTON_ID = 'clear-button';
 		const ERROR_TEXT_ID = 'error-text';
 		const ERROR_BUTTON_ID = 'error-button';
@@ -46,6 +49,9 @@ class App {
 		this.reorderVideoUi = new ReorderVideoUi(
 			MOVE_EARLIER_BUTTON_ID, MOVE_LATER_BUTTON_ID,
 			this.playlistUi, CIRCULAR_BEHAVIOR_WHEN_MOVING_ITEMS
+		);
+		this.renameVideoUi = new RenameVideoUi(
+			RENAME_BUTTON_ID, RENAME_POPUP_DIV_ID, this.playlistUi
 		);
 		this.saveUi = new SaveUi(SAVE_BUTTON_ID, this.playlistData);
 		this.loadUi = new LoadUi(LOAD_BUTTON_ID);

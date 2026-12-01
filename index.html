@@ -71,6 +71,11 @@
 						<button id="delete-button">
 							Delete
 						</button>
+						<br/>
+						<!-- Rename button -->
+						<button id="rename-button">
+							Rename
+						</button>
 					</div>
 					
 					<p>Video List:</p>
@@ -102,7 +107,7 @@
 
 					<!-- Add Video to Playlist -->
 					<form id="add-video-form">
-						<input type="text" id="title-input" placeholder="Custom Title (optional)"><br/>
+						<input type="text" id="title-input" placeholder="Custom Name (optional)"><br/>
 						<input type="text" id="url-input" placeholder="YouTube video URL"><br/>
 						<button id="add-video-button">
 							Add Video
@@ -111,7 +116,24 @@
 				</div>
 
 			</div>
-
+		</div>
+		
+		<!-- Pop-up Box -->
+		<div id="rename-pop-up-container" class="pop-up" style="display: none;">
+			<div class="page-mask"></div>
+			<div id="rename-box" class="box">
+				<p>Rename Video:</p>
+				<form id="rename-form">
+					<input type="text" id="rename-input">
+					<br/>
+					<button id="rename-confirm-button">
+						Confirm
+					</button>
+					<button id="rename-cancel-button">
+						Cancel
+					</button>
+				</form>
+			</div>
 		</div>
 
 		<script type="module" src="./src/App.js"></script>

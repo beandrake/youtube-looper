@@ -109,3 +109,47 @@ button {
 	 the names of the videos in the list. */ 
   padding-left: 25px;
 }
+
+
+
+/*
+ * Pop-up Stuff
+ *
+ */
+
+/* darkens everything else and prevents lower elements from functioning
+   when the pop-up box is there */
+.page-mask {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 2;
+}
+
+.pop-up .box {
+  position: fixed;
+  /* Move it 50% relative to container */
+  top: 50%;
+  left: 50%;
+  /* Move it back 50% relative to self */
+  -webkit-transform: translateX(-50%) translateY(-50%);
+  -moz-transform: translateX(-50%) translateY(-50%);
+  -ms-transform: translateX(-50%) translateY(-50%);
+  transform: translateX(-50%) translateY(-50%);
+
+  background-color: #242422;
+  border-radius: 25px;
+  border: 2px solid rgb(38, 206, 218);
+  padding: 25px;
+  z-index: 3;
+}
+
+.pop-up .box p {  
+  margin: 0px;
+  padding-bottom: 10px;
+}

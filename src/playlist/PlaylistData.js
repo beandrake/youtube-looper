@@ -37,6 +37,13 @@ class PlaylistData {
 			)
 		);
 		EventSystem.subscribe(
+			"user.command.playlist.rename",
+			(event) => this.updateTitle(
+				event.details.id,
+				event.details.title
+			)
+		);
+		EventSystem.subscribe(
 			"user.command.playlist.delete",
 			(event) => this.removeVideo(event.details.id)
 		);

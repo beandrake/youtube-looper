@@ -72,6 +72,19 @@ class PlaylistUi {
 		return id;
 	}
 
+	// Returns name of video that is currently selected, or null if none
+	getSelectedVideoName() {
+		// get element radio button that is currently checked
+		const element = document.querySelector(`input[name=${this.groupName}]:checked`);
+		if (element == null) {
+			return null;
+		}
+
+		// A label element immediately follows each radio button
+		// The label's text is the name		
+		return element.nextElementSibling.textContent;
+	}
+
 	// We store information relevant to the video in the element's id,
 	// using hyphens (-) as delimiters.  Example: playlist-3-101
 	//	The first numerical value is the video's index.
