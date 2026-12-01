@@ -124,7 +124,7 @@ class YouTubeUi {
 			// Based on testing, this will be triggered in 3 situations:
 			// - private video
 			// - video doesn't exist
-			// - video doesn't allow 
+			// - video doesn't allow embedded play
 			// In all cases, the embedded player displays sufficient error
 			// information, so no need to do anything.
 			return;
