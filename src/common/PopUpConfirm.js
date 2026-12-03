@@ -157,16 +157,18 @@ class PopUpConfirm {
 	}
 
 
-	// Use arrow keys to change which button is selected.
-	_hotkeyCheck(e) {
+	// Use arrow keys to change which button is selected, or ESC to cancel.
+	_hotkeyCheck(event) {
 		// If this somehow gets triggered when pop-up is inactive, do nothing.
 		if (!this.awaitingConfirmation) {
 			return;
 		}
 
-		if ( ["ArrowUp", "ArrowLeft"].includes(e.key) ) {
+		if (event.key == "Escape") {
+			this._cancelSelected(event);
+		} else if ( ["ArrowUp", "ArrowLeft"].includes(event.key) ) {
 			this.confirmButton.focus();
-		} else if ( ["ArrowDown", "ArrowRight"].includes(e.key) ) {
+		} else if ( ["ArrowDown", "ArrowRight"].includes(event.key) ) {
 			this.cancelButton.focus();
 		}
 	}
