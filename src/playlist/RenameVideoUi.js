@@ -25,7 +25,7 @@ class RenameVideoUi {
 	constructor(buttonId, popUpId, playlistUi) {		
 		this.playlistUi = playlistUi;
 
-		this.initializePopUpElements(popUpId);
+		this._initializePopUpElements(popUpId);
 
 		const buttonFunction = () => this.startRenameProcess();
 		this.startRenameButton = new Listener(buttonId, buttonFunction);
@@ -33,7 +33,7 @@ class RenameVideoUi {
 
 	
 	// Start tracking pop-up elements and hide them if not already hidden.
-	initializePopUpElements(popUpId) {
+	_initializePopUpElements(popUpId) {
 		// get the div that contains all of the pop-up related stuff
 		this.popUpDiv = document.getElementById(popUpId);
 
@@ -46,17 +46,21 @@ class RenameVideoUi {
 		this.cancelButton = buttonList[1];
 
 		// Listeners for both buttons
-		const confirmCallback = (event) => this.finalizeRenameProcess(event);
+		const confirmCallback = (event) => this._finalizeRenameProcess(event);
 		this.confirmListener = new Listener(this.confirmButton, confirmCallback);
 
-		const cancelCallback = (event) => this.cancelRenameProcess(event);
+		const cancelCallback = (event) => this._cancelRenameProcess(event);
 		this.cancelListener = new Listener(this.cancelButton, cancelCallback);
 
-		this.hideRenamePopUps();
+		// Listener so ESC key can cancel pop-up
+		const keyCallback = (e) => this._hotkeyCheck(e);
+		this.keyListener = new Listener(document, keyCallback, ['keydown']);
+
+		this._hidePopUps();
 	}
 
 	// Hide pop-up elements and remove focus from them.
-	hideRenamePopUps() {
+	_hidePopUps() {
 		this.textInput.blur();
 		this.confirmButton.blur();
 		this.cancelButton.blur();
@@ -65,7 +69,7 @@ class RenameVideoUi {
 	}
 
 	// Unhide pop-up elements and set focus to text field.
-	unhideRenamePopUps() {
+	_unhidePopUps() {
 		this.popUpDiv.style.display = "inline";
 		this.textInput.focus();
 	}
@@ -79,20 +83,20 @@ class RenameVideoUi {
 		let previousName = this.playlistUi.getSelectedVideoName();
 		this.textInput.value = previousName;
 
-		this.unhideRenamePopUps();
+		this._unhidePopUps();
 	}
 
 	// Abort rename process.
-	cancelRenameProcess(event) {
+	_cancelRenameProcess(event) {
 		// prevent default form behavior of reloading the page
 		event.preventDefault();
 
-		this.hideRenamePopUps();
+		this._hidePopUps();
 	}
 
 
 	// The user has complete the rename process, apply changes to video list.
-	finalizeRenameProcess(event) {
+	_finalizeRenameProcess(event) {
 		// No matter what, if you click the submit button, this will
 		// trigger. But if your inputs and button are in the same form
 		// element, then pressing enter while an input is selected will
@@ -118,7 +122,19 @@ class RenameVideoUi {
 			return;
 		}
 
-		this.hideRenamePopUps();
+		this._hidePopUps();
+	}
+
+	// Use ESC to cancel pop-up
+	_hotkeyCheck(event) {
+		// If this somehow gets triggered when pop-up is inactive, do nothing.
+		if (this.popUpDiv.style.display == "none") {
+			return;
+		}
+		
+		if (event.key == "Escape") {
+			this._cancelRenameProcess(event);
+		}
 	}
 }
 

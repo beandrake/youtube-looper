@@ -168,6 +168,14 @@ button {
   grid-template-columns: 1fr 1fr;
 }
 
+#rename-box button {
+  border-radius: 5px;
+}
+
+#rename-box .confirm-button {
+  margin-right: 5px;
+}
+
 .center button {
   margin-left: 5px;
   margin-right: 5px;
