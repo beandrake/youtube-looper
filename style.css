@@ -153,3 +153,37 @@ button {
   margin: 0px;
   padding-bottom: 10px;
 }
+
+.pop-up input {
+  margin-bottom: 5px;
+}
+
+
+.center {
+  text-align: center;
+}
+
+.buttons-2 {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.center button {
+  margin-left: 5px;
+  margin-right: 5px;
+  padding: 10px;
+  border-radius: 10px;
+  /*border: 2px solid rgb(38, 206, 218);*/
+}
+
+.confirm-button {
+  background-color:rgb(9, 140, 74);
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.cancel-button {
+  background-color:rgb(224, 19, 19);
+  color: #ffffff;
+  font-weight: bold;
+}

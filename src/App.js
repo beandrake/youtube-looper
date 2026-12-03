@@ -1,5 +1,6 @@
 import EventSystem from './common/EventSystem.js';
 import ErrorUi from './video-player/ErrorUi.js';
+import PopUpConfirm from './common/PopUpConfirm.js';
 import YouTubeUi from './video-player/YouTubeUi.js';
 import AddVideoUi from './playlist/AddVideoUi.js';
 import DeleteVideoUi from './playlist/DeleteVideoUi.js';
@@ -33,11 +34,13 @@ class App {
 		const CLEAR_BUTTON_ID = 'clear-button';
 		const ERROR_TEXT_ID = 'error-text';
 		const ERROR_BUTTON_ID = 'error-button';
+		const POPUP_CONFIRM_DIV_ID = 'pop-up-confirm-container';
 
 		const CIRCULAR_BEHAVIOR_WHEN_MOVING_ITEMS = true;
 
 		this.playlistData = new PlaylistData();
 		this.errorUi = new ErrorUi(ERROR_TEXT_ID, ERROR_BUTTON_ID);
+		this.popUpConfirm = new PopUpConfirm(POPUP_CONFIRM_DIV_ID);
 		this.youtubeUi = new YouTubeUi(VIDEO_DIV_ID, DEFAULT_VIDEO);
 		this.playlistUi = new PlaylistUi(PLAYLIST_ID);
 		this.addVideoUi = new AddVideoUi(
