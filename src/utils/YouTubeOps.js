@@ -22,23 +22,29 @@ var YouTubeOps = new function() {
 		}
 	}
 
-	// Returns a promise for a string containing the title of the video
+	// Returns a promise for an object containing video metadata
 	// @param id - ID of the YouTube video
-	this.getVideoTitle = function(id) {
+	this.getVideoMetadata = function(id) {
 		// Reference: https://oembed.com/
 		const oembedURL = `https://www.youtube.com/oembed?url=http%3A//youtube.com/watch%3Fv%3D${id}&format=json`;
 		return fetch(oembedURL)
 			.then( response => response.text() )
-			.then( data => JSON.parse(data).title );		
+			.then( data => JSON.parse(data) );
 	}
+	
+	// Returns a promise for a string containing the title of the video
+	// @param id - ID of the YouTube video
+	this.getVideoTitle = function(id) {
+		return this.getVideoMetadata(id)
+			.then( data => data.title );
+	}
+
 
 	// Returns a URL that will loop a specific YouTube video when in an iframe
 	// @param id - ID of the YouTube video
 	this.generateLoopingUrl = function(id) {
 		return `https://www.youtube.com/embed/${id}?playlist=${id}&loop=1`;
 	}
-
-
 
 }
 
