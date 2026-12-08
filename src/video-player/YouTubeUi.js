@@ -15,8 +15,8 @@ class YouTubeUi {
 		this.iframeOrDivId = iframeOrDivId;
 		this.default_youtubeId = youtubeId;
 		
-		this.width = "560"
-		this.height = "315"
+		//this.width = 560
+		//this.height = 315
 
 		// When YouTube Iframe API is ready, initialize the player.
 		const myCallback = () => this.initialize();
@@ -29,6 +29,7 @@ class YouTubeUi {
 	}
 
 
+	// Replaces the default video with the first video in the playlist.
 	_updateDefaultVideo(event) {
 		const videoList = event.details.videoList;
 		if (videoList.length < 1) {
@@ -43,8 +44,8 @@ class YouTubeUi {
 	// Create our new YT.Player.
 	initialize() {
 		let settings = 	{
-			height: this.height,
-			width: this.width,
+			//height: this.height,
+			//width: this.width,
 			videoId: this.default_youtubeId,
 			// https://developers.google.com/youtube/player_parameters
 			playerVars: {

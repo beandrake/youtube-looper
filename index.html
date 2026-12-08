@@ -30,18 +30,20 @@
 					instead of the iframe will result in the API entirely
 					removing and replacing the below iframe.
 				-->
-				<div id="youtube-player">
-					<iframe
-						id="youtube-frame"
-						type="text/html"
-						width="560" height="315"
-						frameborder="0"
-						allowfullscreen
-						allow="autoplay; encrypted-media; clipboard-write"
-						referrerpolicy="strict-origin"
-						src="https://www.youtube-nocookie.com/embed/SRczGJ-4M5g?playlist=SRczGJ-4M5g&loop=1&enablejsapi=1"
-					>
-					</iframe>
+				<div id="youtube-player-container" class="iframe-container">
+					<div id="youtube-player" class="responsive-iframe">
+						<iframe
+							id="youtube-frame"
+							type="text/html"
+							width="560" height="315"
+							frameborder="0"
+							allowfullscreen
+							allow="autoplay; encrypted-media; clipboard-write"
+							referrerpolicy="strict-origin"
+							src="https://www.youtube-nocookie.com/embed/SRczGJ-4M5g?playlist=SRczGJ-4M5g&loop=1&enablejsapi=1"
+						>
+						</iframe>
+					</div>
 				</div>
 			</div>
 
@@ -55,6 +57,14 @@
 			
 			<div class="flex-container">			
 				<div class="left">
+
+					<p>Video Player:</p>
+					<div class="button-box">
+						<!-- Hide button -->
+						<button id="hide-button">
+							Hide
+						</button>
+					</div>
 
 					<p>Selected Video:</p>
 					<div class="button-box">

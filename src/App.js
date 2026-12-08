@@ -12,6 +12,7 @@ import SaveUi from './playlist/SaveUi.js';
 import LoadUi from './playlist/LoadUi.js';
 import ClearUi from './playlist/ClearUi.js';
 import HotkeyUi from './video-player/HotkeyUi.js';
+import HideUi from './video-player/HideUi.js';
 
 const DEFAULT_PLAYLIST_FILE = './data/default_playlist.json';
 const DEFAULT_VIDEO = "zKYNITx17Mw"; // "SRczGJ-4M5g"; // Darude - Sandstorm
@@ -35,6 +36,8 @@ class App {
 		const ERROR_TEXT_ID = 'error-text';
 		const ERROR_BUTTON_ID = 'error-button';
 		const POPUP_CONFIRM_DIV_ID = 'pop-up-confirm-container';
+		const HIDE_BUTTON_ID = "hide-button";
+		const HIDE_PLAYER_DIV_ID = "youtube-player-container";
 
 		const CIRCULAR_BEHAVIOR_WHEN_MOVING_ITEMS = true;
 
@@ -60,6 +63,7 @@ class App {
 		this.loadUi = new LoadUi(LOAD_BUTTON_ID);
 		this.clearAllUi = new ClearUi(CLEAR_BUTTON_ID);
 		this.hotkeyUi = new HotkeyUi();
+		this.hideUi = new HideUi(HIDE_BUTTON_ID, HIDE_PLAYER_DIV_ID);
 	}
 
 	async initialize() {

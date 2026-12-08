@@ -29,12 +29,51 @@ p {
   border: 2px solid rgb(38, 206, 218);
   padding: 25px;
   display: inline-block;
+ 
+  /* Allow user to manually resize, while maintaining aspect ratio*/
+  resize: horizontal;
+  overflow: hidden;
+  min-width: 380px; /*200px;*/
+  /*
+	max-height = 50vh;
+	max-width = max-height * aspect-ratio
+	max-width = 50vh * (16/9)
+	max-width = 50vh / .5625
+  */ 
+ 
+  max-width: calc(40vh / .5625);
+  /* max-height: 50vh; */
+  width: 75vw; /* 614px; /* default width */
+
 }
 
 .full-width p {
   margin-top: 0px;
   margin-bottom: 7px;
 }
+
+
+/* iframe-container and responsive-iframe work together to let the iframe
+   dynamically resize while maintaining aspect ratio */
+.iframe-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding-top: 56.25%; /* 16:9 Aspect Ratio */
+}
+.responsive-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+
+
 
 .error-section {
   padding-left: 25px;
