@@ -165,5 +165,17 @@
 		</div>
 
 		<script type="module" src="./src/App.js"></script>
+		<script>
+			// If the user manually adjusts the size of full-width with the
+			// resize interface (unrelated to the "resize" event below), the
+			// below code will still maintain its relative size when the
+			// browser's size is changed.
+			window.addEventListener('resize', () => {
+				const myElement = document.querySelector('.full-width');
+				const elementWidth = parseFloat( window.getComputedStyle(myElement).width );
+				const percentageOfScreen = elementWidth / window.innerWidth * 100;
+				myElement.style.width = `${percentageOfScreen}vw`;
+			});
+		</script>
 	</body>  
 </html>

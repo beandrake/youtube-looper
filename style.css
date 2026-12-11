@@ -31,20 +31,31 @@ p {
   display: inline-block;
  
   /* Allow user to manually resize, while maintaining aspect ratio*/
-  resize: horizontal;
+  resize: horizontal; /* <--- not supported in all browsers */
   overflow: hidden;
   min-width: 380px; /*200px;*/
   /*
-	max-height = 50vh;
-	max-width = max-height * aspect-ratio
-	max-width = 50vh * (16/9)
-	max-width = 50vh / .5625
-  */ 
- 
-  max-width: calc(40vh / .5625);
-  /* max-height: 50vh; */
-  width: 75vw; /* 614px; /* default width */
+    Goal is to keep width within the browser and no less than ~half of the
+	window's height for the playlist. If the user wants an even larger visual,
+	they can full-screen the player.
 
+    Max-width calculation:
+      max-height = 50vh;
+	  max-width = max-height * aspect-ratio
+	  max-width = 50vh * (16/9)
+	  max-width = 50vh / .5625
+  */ 
+  max-width: min( 80vw, calc(40vh / .5625) );
+  width: 75vw; /* 614px; /* default width */
+  /* 
+    Note about dynamic width:
+	  If the user manually uses the resize interface to customize full-width,
+	  it will no longer automatically update its width when the browser changes
+	  dimensions; this is because the CSS for width above will be overridden by
+	  an inline width added by the act of resizing.
+	  To counter this, there is some JavaScript in index.html that updates the
+	  inline width whenever the browser changes dimensions.
+  */
 }
 
 .full-width p {
