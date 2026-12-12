@@ -40,7 +40,7 @@ class EventSystem {
 		event.details = details;
 
 		// Invoke each callback.
-		for (let callback of callbackList) {
+		for (let callback of callbackList.slice() ) {
 			callback(event);
 		}
 	}
