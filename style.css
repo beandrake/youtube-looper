@@ -84,6 +84,19 @@ p {
 }
 
 
+.no-script {
+  color: rgb(251, 251, 251);
+}
+.no-script br{
+  margin-bottom: 8px;
+}
+.no-script a {
+  display: inline-block;
+}
+.no-script a:link, a:visited {
+  color:rgb(38, 206, 218);
+}
+
 
 
 .error-section {
